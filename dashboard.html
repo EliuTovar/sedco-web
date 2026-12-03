@@ -90,6 +90,13 @@
         }
         .btn-sheets:hover { background-color: #d1fae5; }
 
+        .btn-sync {
+            background-color: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe;
+            padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .btn-sync:hover:not(:disabled) { background-color: #e9d5ff; }
+
         .table-wrapper {
             background: #ffffff; border-radius: 8px; border: 1px solid var(--border-color);
             overflow-x: auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
@@ -160,7 +167,6 @@
             border-radius: 6px; cursor: pointer; font-weight: 600; color: #475569;
         }
 
-        /* Selector de Modo en Nuevo Expediente */
         .mode-selector {
             display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
             background: #f1f5f9; padding: 5px; border-radius: 8px; margin: 1rem 0 1.25rem 0;
@@ -172,7 +178,6 @@
         }
         .mode-btn.active { background: #ffffff; color: var(--primary-blue); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
-        /* Estilos del Explorador Jerárquico */
         .breadcrumbs-bar {
             display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
             background: #f8fafc; border: 1px solid var(--border-color);
@@ -196,7 +201,6 @@
         .explorer-item-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-grow: 1; overflow: hidden; }
         .explorer-item-title { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* Tarjeta de Cliente Agrupado en Directorio Maestro */
         .client-group-card {
             background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px;
             margin-bottom: 0.85rem; overflow: hidden;
@@ -275,6 +279,10 @@
                 </div>
                 
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn-sync" id="btnSincronizarDrive" style="display: none;" onclick="sincronizarDesdeDrive()" title="Importa automáticamente las carpetas existentes de Google Drive">
+                        <i class="fa-solid fa-rotate"></i> Sincronizar desde Drive
+                    </button>
+
                     <button class="btn-sheets" onclick="copiarParaGoogleSheets()" title="Copia toda la tabla al portapapeles para pegarla directamente en Google Sheets">
                         <i class="fa-solid fa-table"></i> Copiar para Google Sheets
                     </button>
@@ -413,7 +421,6 @@
             <h2>Registrar Expediente / Asunto</h2>
             <p style="color: var(--text-muted); font-size: 0.85rem;">La numeración es secuencial automática y crea carpetas simultáneas en <strong>Drive Clientes</strong> y <strong>Drive Administrativo</strong>.</p>
 
-            <!-- Selector de Tipo de Registro -->
             <div class="mode-selector">
                 <button type="button" class="mode-btn active" id="btnModoNuevoCliente" onclick="seleccionarModoExpediente('NUEVO_CLIENTE')">
                     <i class="fa-solid fa-user-plus"></i> Nuevo Cliente
@@ -424,7 +431,6 @@
             </div>
 
             <form id="formExpediente">
-                <!-- Campo Buscador de Cliente Existente (solo visible en modo NUEVO_ASUNTO) -->
                 <div class="form-group" id="grupoBuscarClienteExistente" style="display: none;">
                     <label>Número de Cliente Existente (ej. 358 Varios, 390 Cerbero) *</label>
                     <div style="display: flex; gap: 8px;">
@@ -713,6 +719,8 @@
             }
             if (tieneUsuarios) {
                 document.getElementById('tabUsuarios').style.display = 'inline-flex';
+                const btnSync = document.getElementById('btnSincronizarDrive');
+                if (btnSync) btnSync.style.display = 'inline-flex';
             }
 
             if (tieneExp) {
@@ -748,6 +756,34 @@
             } else if (vista === 'usuarios') {
                 document.getElementById('tabUsuarios').classList.add('active');
                 cargarUsuarios();
+            }
+        }
+
+        // --- SINCRONIZACIÓN MASIVA CON GOOGLE DRIVE ---
+        async function sincronizarDesdeDrive() {
+            if (!confirm('¿Deseas escanear Google Drive (Clientes y Administrativo) para importar automáticamente todas las carpetas y asuntos actuales?')) return;
+
+            const btn = document.getElementById('btnSincronizarDrive');
+            const textoOriginal = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Escaneando Drive...';
+
+            try {
+                const res = await fetch(`${API_URL}/drive/sincronizar`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                alert(data.message || 'Sincronización finalizada.');
+                if (res.ok && data.status === 'success') {
+                    await cargarExpedientes();
+                }
+            } catch (e) {
+                alert('Error de conexión durante la sincronización (si tienes cientos de carpetas, espera unos segundos y recarga la tabla).');
+                await cargarExpedientes();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = textoOriginal;
             }
         }
 
@@ -905,7 +941,6 @@
                 btnGuardar.disabled = true;
                 btnGuardar.style.opacity = '0.5';
 
-                // Poblar sugerencias de clientes existentes (ej. 358 - Varios, 390 - Cerbero)
                 try {
                     const res = await fetch(`${API_URL}/expedientes/siguiente-codigo?tipo=NUEVO_ASUNTO`, {
                         headers: { 'Authorization': `Bearer ${token}` }
@@ -1237,7 +1272,7 @@
 
         async function cargarContenidoCarpeta() {
             const contenedor = document.getElementById('listaElementosContenedor');
-            contenedor.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Consultando elementos...</p>`;
+            contenedor.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;"><i class="fa-solid fa-spinner fa-spin"></i> Sincronizando elementos con Google Drive...</p>`;
 
             try {
                 const res = await fetch(`${API_URL}/expedientes/${expedienteSeleccionado.id}/enlaces?carpeta=${encodeURIComponent(rutaActual)}`, {
