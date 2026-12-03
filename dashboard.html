@@ -71,7 +71,7 @@
         }
         .search-box {
             display: flex; align-items: center; background: #ffffff; border: 1px solid var(--border-color);
-            border-radius: 6px; padding: 0.5rem 1rem; width: 320px;
+            border-radius: 6px; padding: 0.5rem 1rem; width: 340px;
         }
         .search-box input { border: none; outline: none; width: 100%; margin-left: 0.5rem; font-size: 0.9rem; }
         .filter-select {
@@ -102,8 +102,8 @@
             overflow-x: auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
         }
         table { width: 100%; border-collapse: collapse; text-align: left; }
-        th { background: #f1f5f9; padding: 0.9rem 1rem; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-        td { padding: 0.9rem 1rem; border-top: 1px solid var(--border-color); font-size: 0.88rem; vertical-align: middle; }
+        th { background: #f1f5f9; padding: 0.85rem 1rem; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        td { padding: 0.85rem 1rem; border-top: 1px solid var(--border-color); font-size: 0.88rem; vertical-align: middle; }
 
         .badge {
             display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;
@@ -136,12 +136,38 @@
         }
         .btn-admin-drive:hover { background-color: #fde68a; }
 
+        .btn-quick-asunto {
+            background-color: #f8fafc; color: var(--accent-blue); border: 1px solid #cbd5e1;
+            padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem;
+            font-weight: 700; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;
+        }
+        .btn-quick-asunto:hover { background-color: #eff6ff; border-color: #93c5fd; }
+
         .btn-delete {
             background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;
             padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem;
             font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
         }
         .btn-delete:hover:not(:disabled) { background: #fecaca; }
+
+        /* Tarjetas Desplegables de Clientes y Asuntos */
+        .client-group-card {
+            background: #ffffff; border: 1px solid var(--border-color); border-radius: 10px;
+            margin-bottom: 0.85rem; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: border-color 0.2s;
+        }
+        .client-group-card:hover { border-color: #cbd5e1; }
+        .client-group-header {
+            padding: 1rem 1.35rem; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; background: #ffffff; transition: background 0.15s; user-select: none;
+        }
+        .client-group-header:hover { background: #f8fafc; }
+        .client-group-body {
+            display: none; border-top: 1px solid var(--border-color); background: #f8fafc; padding: 0.85rem 1.35rem;
+        }
+        .client-group-body.open { display: block; }
+        .chevron-icon { color: var(--text-muted); transition: transform 0.2s ease; }
+        .chevron-icon.rotated { transform: rotate(180deg); }
 
         /* Modales */
         .modal-overlay {
@@ -201,24 +227,12 @@
         .explorer-item-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-grow: 1; overflow: hidden; }
         .explorer-item-title { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .client-group-card {
-            background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px;
-            margin-bottom: 0.85rem; overflow: hidden;
-        }
-        .client-group-header {
-            padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer; background: #ffffff; transition: background 0.15s;
-        }
-        .client-group-header:hover { background: #f8fafc; }
-        .client-group-body {
-            display: none; border-top: 1px solid var(--border-color); background: #f8fafc; padding: 0.75rem 1.25rem;
-        }
-
         @media (max-width: 768px) {
             .admin-nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
             .admin-nav .nav-tabs { margin-left: 0; width: 100%; flex-wrap: wrap; }
             .user-info { width: 100%; justify-content: space-between; }
             .toolbar { flex-direction: column; align-items: flex-start; }
+            .search-box { width: 100%; }
         }
     </style>
 </head>
@@ -233,10 +247,7 @@
         </a>
         
         <div class="nav-tabs">
-            <button class="nav-tab-btn" id="tabExpedientes" style="display: none;" onclick="cambiarVista('expedientes')">
-                <i class="fa-solid fa-folder-open"></i> Expedientes
-            </button>
-            <button class="nav-tab-btn" id="tabDirectorio" style="display: none;" onclick="cambiarVista('directorio')">
+            <button class="nav-tab-btn" id="tabClientes" style="display: none;" onclick="cambiarVista('clientes')">
                 <i class="fa-solid fa-building-user"></i> Clientes y Asuntos
             </button>
             <button class="nav-tab-btn" id="tabDOF" style="display: none;" onclick="cambiarVista('dof')">
@@ -256,8 +267,8 @@
 
     <div class="main-container">
         
-        <!-- VISTA EXPEDIENTES -->
-        <div id="vista-expedientes" class="view-section">
+        <!-- VISTA PRINCIPAL UNIFICADA: CLIENTES Y ASUNTOS -->
+        <div id="vista-clientes" class="view-section">
             <div class="metrics-grid">
                 <div class="metric-card"><p>Total Clientes</p><h3 id="statClientes" style="color: var(--primary-blue);">0</h3></div>
                 <div class="metric-card"><p>Total Asuntos</p><h3 id="statTotal">0</h3></div>
@@ -266,29 +277,33 @@
             </div>
 
             <div class="toolbar">
-                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <div>
+                    <h2 style="color: var(--primary-dark); font-family: 'Montserrat', sans-serif; font-size: 1.35rem;">Directorio Maestro de Clientes y Asuntos</h2>
+                    <p style="color: var(--text-muted); font-size: 0.86rem;">Visualización consolidada por número de cliente y gestión directa de expedientes</p>
+                </div>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <div class="search-box">
                         <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
-                        <input type="text" id="buscarExp" placeholder="Buscar código, cliente o asunto..." oninput="filtrarExpedientes()">
+                        <input type="text" id="buscarDirectorio" placeholder="Filtrar cliente, número o asunto (ej. 358, 390)..." oninput="renderizarDirectorioClientes()">
                     </div>
-                    <select class="filter-select" id="filtroEstado" onchange="filtrarExpedientes()">
+
+                    <select class="filter-select" id="filtroEstado" onchange="renderizarDirectorioClientes()">
                         <option value="TODOS">Todos los Estados</option>
-                        <option value="Abierto">Abiertos</option>
-                        <option value="Cerrado">Cerrados</option>
+                        <option value="Abierto">Solo Abiertos</option>
+                        <option value="Cerrado">Solo Cerrados</option>
                     </select>
-                </div>
-                
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+
                     <button class="btn-sync" id="btnSincronizarDrive" style="display: none;" onclick="sincronizarDesdeDrive()" title="Importa automáticamente las carpetas existentes de Google Drive">
-                        <i class="fa-solid fa-rotate"></i> Sincronizar desde Drive
+                        <i class="fa-solid fa-rotate"></i> Sincronizar Drive
                     </button>
 
-                    <button class="btn-sheets" onclick="copiarParaGoogleSheets()" title="Copia toda la tabla al portapapeles para pegarla directamente en Google Sheets">
+                    <button class="btn-sheets" onclick="copiarParaGoogleSheets()" title="Copia toda la base al portapapeles para pegarla en Google Sheets">
                         <i class="fa-solid fa-table"></i> Copiar para Google Sheets
                     </button>
 
                     <button class="btn-sheets" onclick="exportarCSV()" title="Descarga archivo CSV compatible con Google Sheets y Excel">
-                        <i class="fa-solid fa-file-csv"></i> Exportar CSV
+                        <i class="fa-solid fa-file-csv"></i> Descargar CSV
                     </button>
 
                     <button class="btn-files" id="btnAutomatizarDOF" style="background-color: #fef08a; color: #854d0e; border: 1px solid #fde047; cursor: pointer; display: none;" onclick="abrirModalDOF()">
@@ -301,48 +316,9 @@
                 </div>
             </div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th>Cliente</th>
-                            <th>Asunto</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
-                            <th>Carpetas Drive</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tablaExpedientes">
-                        <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Cargando...</td></tr>
-                    </tbody>
-                </table>
+            <div id="contenedorDirectorioClientes">
+                <p style="text-align: center; color: var(--text-muted); padding: 2.5rem;">Cargando directorio de clientes y asuntos...</p>
             </div>
-        </div>
-
-        <!-- VISTA DIRECTORIO AGRUPADO: CLIENTES Y ASUNTOS -->
-        <div id="vista-directorio" class="view-section">
-            <div class="toolbar">
-                <div>
-                    <h2 style="color: var(--primary-dark); font-family: 'Montserrat', sans-serif;">Directorio Maestro de Clientes y Asuntos</h2>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Visualización consolidada por número de cliente y sus asuntos asociados</p>
-                </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
-                        <input type="text" id="buscarDirectorio" placeholder="Filtrar cliente o número (ej. 358, 390)..." oninput="renderizarDirectorioClientes()">
-                    </div>
-                    <button class="btn-sheets" onclick="copiarParaGoogleSheets()">
-                        <i class="fa-solid fa-table"></i> Copiar para Google Sheets
-                    </button>
-                    <button class="btn-sheets" onclick="exportarCSV()">
-                        <i class="fa-solid fa-file-csv"></i> Descargar CSV
-                    </button>
-                </div>
-            </div>
-
-            <div id="contenedorDirectorioClientes"></div>
         </div>
 
         <!-- VISTA DEDICADA AL DIARIO OFICIAL (DOF) -->
@@ -639,7 +615,7 @@
                     
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
                         <input type="checkbox" id="usrPermisoExpedientes" checked style="width: auto;">
-                        <span>Acceso a <strong>Expedientes y Drive Clientes</strong></span>
+                        <span>Acceso a <strong>Clientes, Asuntos y Drive Clientes</strong></span>
                     </label>
 
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
@@ -694,6 +670,9 @@
         let expedienteSeleccionado = null;
         let expedienteAEliminar = null;
 
+        // Conserva qué tarjetas de cliente están abiertas al cambiar estados o recargar
+        const gruposAbiertos = new Set();
+
         let modoCreacionActual = 'NUEVO_CLIENTE';
         let clienteExistenteValido = false;
 
@@ -709,8 +688,7 @@
             const tieneUsuarios = user.rol === 'ADMIN';
 
             if (tieneExp) {
-                document.getElementById('tabExpedientes').style.display = 'inline-flex';
-                document.getElementById('tabDirectorio').style.display = 'inline-flex';
+                document.getElementById('tabClientes').style.display = 'inline-flex';
             }
             if (tieneDof) {
                 document.getElementById('tabDOF').style.display = 'inline-flex';
@@ -724,7 +702,7 @@
             }
 
             if (tieneExp) {
-                cambiarVista('expedientes');
+                cambiarVista('clientes');
             } else if (tieneDof) {
                 cambiarVista('dof');
             } else if (tieneUsuarios) {
@@ -741,16 +719,9 @@
             const seccion = document.getElementById(`vista-${vista}`);
             if (seccion) seccion.classList.add('active');
 
-            if (vista === 'expedientes') {
-                document.getElementById('tabExpedientes').classList.add('active');
+            if (vista === 'clientes') {
+                document.getElementById('tabClientes').classList.add('active');
                 cargarExpedientes();
-            } else if (vista === 'directorio') {
-                document.getElementById('tabDirectorio').classList.add('active');
-                if (listaExpedientes.length === 0) {
-                    cargarExpedientes().then(() => renderizarDirectorioClientes());
-                } else {
-                    renderizarDirectorioClientes();
-                }
             } else if (vista === 'dof') {
                 document.getElementById('tabDOF').classList.add('active');
             } else if (vista === 'usuarios') {
@@ -779,7 +750,7 @@
                     await cargarExpedientes();
                 }
             } catch (e) {
-                alert('Error de conexión durante la sincronización (si tienes cientos de carpetas, espera unos segundos y recarga la tabla).');
+                alert('La sincronización continúa procesándose en segundo plano. Recarga en unos segundos para ver todos los registros.');
                 await cargarExpedientes();
             } finally {
                 btn.disabled = false;
@@ -790,7 +761,7 @@
         async function cargarExpedientes() {
             if (user.rol !== 'ADMIN' && !user.permisoExpedientes) return;
 
-            const tbody = document.getElementById('tablaExpedientes');
+            const contenedor = document.getElementById('contenedorDirectorioClientes');
             try {
                 const res = await fetch(`${API_URL}/expedientes`, {
                     headers: { 'Authorization': `Bearer ${token}` }
@@ -800,82 +771,187 @@
                 if (res.ok && data.status === 'success') {
                     listaExpedientes = data.data;
                     actualizarMetricas();
-                    filtrarExpedientes();
+                    renderizarDirectorioClientes();
                 } else {
                     if (res.status === 401) { logout(); return; }
-                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #dc2626; padding: 2rem;">Error: ${data.message || 'No se pudieron obtener los expedientes.'}</td></tr>`;
+                    contenedor.innerHTML = `<p style="text-align: center; color: #dc2626; padding: 2rem;">Error: ${data.message || 'No se pudieron obtener los clientes y asuntos.'}</p>`;
                 }
             } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #dc2626; padding: 2rem;">No se pudo conectar con el servidor backend.</td></tr>`;
+                contenedor.innerHTML = `<p style="text-align: center; color: #dc2626; padding: 2rem;">No se pudo conectar con el servidor backend.</p>`;
             }
         }
 
         function actualizarMetricas() {
-            const clientesUnicos = new Set(listaExpedientes.map(e => e.cliente ? e.cliente.nombre.toLowerCase() : e.codigo.split('-')[0]));
+            const clientesUnicos = new Set(listaExpedientes.map(e => {
+                const num = e.cliente && e.cliente.numero ? e.cliente.numero : e.codigo.split('-')[0].trim();
+                const nom = e.cliente ? e.cliente.nombre.toLowerCase() : '';
+                return `${num}_${nom}`;
+            }));
             document.getElementById('statClientes').innerText = clientesUnicos.size;
             document.getElementById('statTotal').innerText = listaExpedientes.length;
             document.getElementById('statAbiertos').innerText = listaExpedientes.filter(e => e.estado === 'Abierto').length;
             document.getElementById('statCerrados').innerText = listaExpedientes.filter(e => e.estado === 'Cerrado').length;
         }
 
-        function filtrarExpedientes() {
-            const q = document.getElementById('buscarExp').value.toLowerCase();
-            const est = document.getElementById('filtroEstado').value;
-            const tbody = document.getElementById('tablaExpedientes');
+        // --- RENDERIZADO UNIFICADO: TARJETAS DE CLIENTES Y SUS ASUNTOS ---
+        function renderizarDirectorioClientes() {
+            const contenedor = document.getElementById('contenedorDirectorioClientes');
+            const q = (document.getElementById('buscarDirectorio').value || '').trim().toLowerCase();
+            const estFiltro = document.getElementById('filtroEstado').value;
             const puedeVerAdmin = user.rol === 'ADMIN' || user.permisoAdminDrive;
 
-            const filtrados = listaExpedientes.filter(item => {
-                const coincideTexto = 
-                    item.codigo.toLowerCase().includes(q) ||
-                    (item.cliente && item.cliente.nombre.toLowerCase().includes(q)) ||
-                    item.asunto.toLowerCase().includes(q) ||
-                    item.descripcion.toLowerCase().includes(q);
-                const coincideEstado = (est === 'TODOS') || (item.estado === est);
-                return coincideTexto && coincideEstado;
-            });
+            const grupos = new Map();
 
-            if (filtrados.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron registros.</td></tr>`;
+            for (const exp of listaExpedientes) {
+                if (estFiltro !== 'TODOS' && exp.estado !== estFiltro) continue;
+
+                const numBase = (exp.cliente && exp.cliente.numero)
+                    ? exp.cliente.numero.trim()
+                    : exp.codigo.split('-')[0].trim();
+                const nomCli = exp.cliente ? exp.cliente.nombre : 'Sin Cliente';
+                const clave = `${numBase}__${nomCli.toLowerCase()}`;
+
+                if (!grupos.has(clave)) {
+                    grupos.set(clave, {
+                        clave,
+                        numero: numBase,
+                        nombre: nomCli,
+                        asuntos: []
+                    });
+                }
+                grupos.get(clave).asuntos.push(exp);
+            }
+
+            // Ordenar clientes de mayor a menor número, y sus asuntos en orden secuencial
+            let listaGrupos = Array.from(grupos.values()).sort((a, b) => (parseInt(b.numero, 10) || 0) - (parseInt(a.numero, 10) || 0));
+
+            if (q) {
+                listaGrupos = listaGrupos.filter(g =>
+                    g.numero.toLowerCase().includes(q) ||
+                    g.nombre.toLowerCase().includes(q) ||
+                    g.asuntos.some(a =>
+                        a.codigo.toLowerCase().includes(q) ||
+                        a.asunto.toLowerCase().includes(q) ||
+                        a.descripcion.toLowerCase().includes(q)
+                    )
+                );
+            }
+
+            if (listaGrupos.length === 0) {
+                contenedor.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 2.5rem;">No se encontraron clientes o asuntos con ese criterio.</p>`;
                 return;
             }
 
-            tbody.innerHTML = filtrados.map(item => {
-                const totalElementos = item._count ? item._count.enlaces : 0;
-                const nombreCliente = item.cliente ? item.cliente.nombre : '-';
+            contenedor.innerHTML = listaGrupos.map((g, idx) => {
+                // Ordenar los asuntos internos por su código (01, 02, 03...)
+                g.asuntos.sort((a, b) => a.codigo.localeCompare(b.codigo, undefined, { numeric: true }));
+
+                const abiertos = g.asuntos.filter(a => a.estado === 'Abierto').length;
+                const claveSegura = g.clave.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+                // Auto-expandir si el usuario está buscando un término específico o si ya la tenía abierta
+                const estaAbierto = Boolean(q && listaGrupos.length <= 15) || gruposAbiertos.has(claveSegura);
+                const esNumeroPuro = /^\d+$/.test(g.numero);
 
                 return `
-                <tr>
-                    <td><strong>${item.codigo}</strong></td>
-                    <td>${nombreCliente}</td>
-                    <td>${item.asunto}</td>
-                    <td>${item.descripcion}</td>
-                    <td>
-                        <span class="badge ${item.estado === 'Abierto' ? 'badge-abierto' : 'badge-cerrado'}" 
-                              onclick="toggleEstado(${item.id}, '${item.estado}')">
-                            ${item.estado}
-                        </span>
-                    </td>
-                    <td>
-                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <button class="btn-files" onclick="abrirExplorador(${item.id})">
-                                <i class="fa-solid fa-folder-tree"></i> Clientes (${totalElementos})
-                            </button>
-                            ${(puedeVerAdmin && item.urlDriveAdmin) ? `
-                                <a href="${item.urlDriveAdmin}" target="_blank" class="btn-admin-drive" title="Abrir carpeta en Drive Administrativo">
-                                    <i class="fa-solid fa-vault"></i> Admin
-                                </a>
-                            ` : ''}
+                    <div class="client-group-card">
+                        <div class="client-group-header" onclick="toggleGrupoCliente('${claveSegura}')">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="background: #dbeafe; color: #1e40af; font-weight: 700; padding: 5px 11px; border-radius: 6px; font-family: monospace; font-size: 0.88rem;">
+                                    #${g.numero}
+                                </span>
+                                <div>
+                                    <strong style="font-size: 1rem; color: var(--primary-dark);">${g.nombre}</strong>
+                                    <span style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 1px;">
+                                        ${g.asuntos.length} asunto(s) registrado(s) • ${abiertos} abierto(s)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                ${esNumeroPuro ? `
+                                    <button type="button" class="btn-quick-asunto" title="Abrir el siguiente asunto consecutivo para este cliente" onclick="event.stopPropagation(); abrirNuevoAsuntoParaCliente('${g.numero}')">
+                                        <i class="fa-solid fa-plus"></i> Asunto
+                                    </button>
+                                ` : ''}
+                                <i class="fa-solid fa-chevron-down chevron-icon ${estaAbierto ? 'rotated' : ''}" id="icon_${claveSegura}"></i>
+                            </div>
                         </div>
-                    </td>
-                    <td>
-                        ${user.rol === 'ADMIN' ? `
-                            <button class="btn-delete" title="Eliminar expediente" onclick="abrirDobleVerificacion(${item.id}, '${item.codigo}', '${nombreCliente.replace(/'/g, "\\'")}')">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        ` : '-'}
-                    </td>
-                </tr>
-            `}).join('');
+
+                        <div class="client-group-body ${estaAbierto ? 'open' : ''}" id="body_${claveSegura}">
+                            <div class="table-wrapper" style="box-shadow: none;">
+                                <table style="background: white;">
+                                    <thead>
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Asunto</th>
+                                            <th>Descripción</th>
+                                            <th>Estado</th>
+                                            <th>Carpetas Drive</th>
+                                            ${user.rol === 'ADMIN' ? '<th>Acciones</th>' : ''}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${g.asuntos.map(a => {
+                                            const totalElementos = a._count ? a._count.enlaces : 0;
+                                            return `
+                                                <tr>
+                                                    <td><strong>${a.codigo}</strong></td>
+                                                    <td>${a.asunto}</td>
+                                                    <td>${a.descripcion}</td>
+                                                    <td>
+                                                        <span class="badge ${a.estado === 'Abierto' ? 'badge-abierto' : 'badge-cerrado'}"
+                                                              title="Haz clic para cambiar entre Abierto y Cerrado"
+                                                              onclick="toggleEstado(${a.id}, '${a.estado}')">
+                                                            ${a.estado}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                                            <button class="btn-files" onclick="abrirExplorador(${a.id})">
+                                                                <i class="fa-solid fa-folder-tree"></i> Clientes (${totalElementos})
+                                                            </button>
+                                                            ${(puedeVerAdmin && a.urlDriveAdmin) ? `
+                                                                <a href="${a.urlDriveAdmin}" target="_blank" class="btn-admin-drive" title="Abrir carpeta en Drive Administrativo">
+                                                                    <i class="fa-solid fa-vault"></i> Admin
+                                                                </a>
+                                                            ` : ''}
+                                                        </div>
+                                                    </td>
+                                                    ${user.rol === 'ADMIN' ? `
+                                                        <td>
+                                                            <button class="btn-delete" title="Eliminar asunto" onclick="abrirDobleVerificacion(${a.id}, '${a.codigo}', '${g.nombre.replace(/'/g, "\\'")}')">
+                                                                <i class="fa-solid fa-trash-can"></i>
+                                                            </button>
+                                                        </td>
+                                                    ` : ''}
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleGrupoCliente(claveSegura) {
+            const body = document.getElementById(`body_${claveSegura}`);
+            const icon = document.getElementById(`icon_${claveSegura}`);
+            if (!body) return;
+
+            const seAbre = !body.classList.contains('open');
+            if (seAbre) {
+                body.classList.add('open');
+                if (icon) icon.classList.add('rotated');
+                gruposAbiertos.add(claveSegura);
+            } else {
+                body.classList.remove('open');
+                if (icon) icon.classList.remove('rotated');
+                gruposAbiertos.delete(claveSegura);
+            }
         }
 
         async function toggleEstado(id, estadoActual) {
@@ -888,7 +964,7 @@
             const item = listaExpedientes.find(e => e.id === id);
             if (item) item.estado = nuevoEstado;
             actualizarMetricas();
-            filtrarExpedientes();
+            renderizarDirectorioClientes();
         }
 
         // --- LÓGICA DE NUMERACIÓN CONSECUTIVA AUTOMÁTICA ---
@@ -896,6 +972,16 @@
             document.getElementById('formExpediente').reset();
             abrirModal('modalExpediente');
             await seleccionarModoExpediente('NUEVO_CLIENTE');
+        }
+
+        // Atajo directo desde la tarjeta de un cliente para abrir su siguiente asunto consecutivo
+        async function abrirNuevoAsuntoParaCliente(numeroCliente) {
+            document.getElementById('formExpediente').reset();
+            abrirModal('modalExpediente');
+            await seleccionarModoExpediente('NUEVO_ASUNTO');
+            document.getElementById('inputNumClienteExistente').value = numeroCliente;
+            await consultarConsecutivoAsunto();
+            document.getElementById('expAsunto').focus();
         }
 
         async function seleccionarModoExpediente(modo) {
@@ -1048,107 +1134,6 @@
             }
         });
 
-        // --- DIRECTORIO AGRUPADO DE CLIENTES Y ASUNTOS ---
-        function renderizarDirectorioClientes() {
-            const contenedor = document.getElementById('contenedorDirectorioClientes');
-            const q = (document.getElementById('buscarDirectorio').value || '').toLowerCase();
-            const puedeVerAdmin = user.rol === 'ADMIN' || user.permisoAdminDrive;
-
-            const grupos = new Map();
-
-            for (const exp of listaExpedientes) {
-                const numBase = exp.codigo.split('-')[0].trim();
-                const nomCli = exp.cliente ? exp.cliente.nombre : 'Sin Cliente';
-                const clave = `${numBase}_${nomCli}`;
-
-                if (!grupos.has(clave)) {
-                    grupos.set(clave, {
-                        numero: numBase,
-                        nombre: nomCli,
-                        asuntos: []
-                    });
-                }
-                grupos.get(clave).asuntos.push(exp);
-            }
-
-            let listaGrupos = Array.from(grupos.values()).sort((a, b) => (parseInt(b.numero) || 0) - (parseInt(a.numero) || 0));
-
-            if (q) {
-                listaGrupos = listaGrupos.filter(g =>
-                    g.numero.toLowerCase().includes(q) ||
-                    g.nombre.toLowerCase().includes(q) ||
-                    g.asuntos.some(a => a.asunto.toLowerCase().includes(q) || a.codigo.toLowerCase().includes(q))
-                );
-            }
-
-            if (listaGrupos.length === 0) {
-                contenedor.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron clientes con ese criterio.</p>`;
-                return;
-            }
-
-            contenedor.innerHTML = listaGrupos.map((g, idx) => {
-                const abiertos = g.asuntos.filter(a => a.estado === 'Abierto').length;
-
-                return `
-                    <div class="client-group-card">
-                        <div class="client-group-header" onclick="toggleGrupoCliente('grupo_${idx}')">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="background: #dbeafe; color: #1e40af; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-family: monospace;">
-                                    #${g.numero}
-                                </span>
-                                <div>
-                                    <strong style="font-size: 1rem; color: var(--primary-dark);">${g.nombre}</strong>
-                                    <span style="display: block; font-size: 0.8rem; color: var(--text-muted);">
-                                        ${g.asuntos.length} asunto(s) registrado(s) • ${abiertos} abierto(s)
-                                    </span>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-chevron-down" style="color: var(--text-muted);"></i>
-                        </div>
-                        <div class="client-group-body" id="grupo_${idx}">
-                            <table style="background: white; border-radius: 6px; overflow: hidden;">
-                                <thead>
-                                    <tr>
-                                        <th>Código</th>
-                                        <th>Asunto</th>
-                                        <th>Descripción</th>
-                                        <th>Estado</th>
-                                        <th>Carpetas</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${g.asuntos.map(a => `
-                                        <tr>
-                                            <td><strong>${a.codigo}</strong></td>
-                                            <td>${a.asunto}</td>
-                                            <td>${a.descripcion}</td>
-                                            <td><span class="badge ${a.estado === 'Abierto' ? 'badge-abierto' : 'badge-cerrado'}">${a.estado}</span></td>
-                                            <td>
-                                                <button class="btn-files" onclick="abrirExplorador(${a.id})">
-                                                    <i class="fa-solid fa-folder-open"></i> Explorar
-                                                </button>
-                                                ${(puedeVerAdmin && a.urlDriveAdmin) ? `
-                                                    <a href="${a.urlDriveAdmin}" target="_blank" class="btn-admin-drive">
-                                                        <i class="fa-solid fa-vault"></i> Admin
-                                                    </a>
-                                                ` : ''}
-                                            </td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleGrupoCliente(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
-        }
-
         // --- EXPORTACIÓN A GOOGLE SHEETS Y CSV ---
         function obtenerFilasExportacion() {
             const puedeVerAdmin = user.rol === 'ADMIN' || user.permisoAdminDrive;
@@ -1156,7 +1141,7 @@
             if (puedeVerAdmin) encabezados.push('Drive Administrativo');
 
             const filas = listaExpedientes.map(item => {
-                const numCliente = item.codigo.split('-')[0].trim();
+                const numCliente = (item.cliente && item.cliente.numero) ? item.cliente.numero : item.codigo.split('-')[0].trim();
                 const fila = [
                     item.codigo,
                     numCliente,
@@ -1193,7 +1178,7 @@
                     window.open('https://sheets.new', '_blank');
                 }
             } catch (err) {
-                alert('No se pudo copiar automáticamente al portapapeles. Usa el botón "Exportar CSV".');
+                alert('No se pudo copiar automáticamente al portapapeles. Usa el botón "Descargar CSV".');
             }
         }
 
@@ -1591,7 +1576,7 @@
                                 <span class="badge-permiso ${usr.permisoExpedientes ? 'badge-permiso-on' : 'badge-permiso-off'}" 
                                       title="Haz clic para activar/desactivar" 
                                       onclick="togglePermisoUsuario(${usr.id}, 'permisoExpedientes', ${!usr.permisoExpedientes})">
-                                    <i class="fa-solid fa-folder"></i> Expedientes
+                                    <i class="fa-solid fa-building-user"></i> Clientes y Asuntos
                                 </span>
                                 <span class="badge-permiso ${usr.permisoAdminDrive ? 'badge-permiso-on' : 'badge-permiso-off'}" 
                                       title="Acceso a carpetas del Drive Administrativo" 
