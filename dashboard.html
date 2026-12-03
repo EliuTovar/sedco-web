@@ -34,11 +34,11 @@
         }
         .admin-nav .brand { display: flex; align-items: center; text-decoration: none; }
         .nav-logo-dash { height: 38px; width: auto; display: block; }
-        .admin-nav .nav-tabs { display: flex; gap: 0.75rem; margin-left: 2rem; flex-grow: 1; }
+        .admin-nav .nav-tabs { display: flex; gap: 0.6rem; margin-left: 2rem; flex-grow: 1; }
         .nav-tab-btn {
-            background: transparent; color: #94a3b8; border: none; font-size: 0.9rem;
-            font-weight: 600; cursor: pointer; padding: 0.5rem 1rem; border-radius: 6px;
-            display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+            background: transparent; color: #94a3b8; border: none; font-size: 0.88rem;
+            font-weight: 600; cursor: pointer; padding: 0.5rem 0.9rem; border-radius: 6px;
+            display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s;
         }
         .nav-tab-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
         .nav-tab-btn.active { color: #ffffff; background: var(--primary-blue); }
@@ -50,20 +50,20 @@
             display: inline-flex; align-items: center; gap: 6px;
         }
 
-        .main-container { max-width: 1400px; margin: 2rem auto; padding: 0 1.5rem; }
+        .main-container { max-width: 1440px; margin: 2rem auto; padding: 0 1.5rem; }
         .view-section { display: none; }
         .view-section.active { display: block; }
 
         .metrics-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.25rem; margin-bottom: 2rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem; margin-bottom: 1.75rem;
         }
         .metric-card {
             background: #ffffff; padding: 1.25rem; border-radius: 8px;
             border: 1px solid var(--border-color); box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         }
-        .metric-card p { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-        .metric-card h3 { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); margin-top: 0.25rem; }
+        .metric-card p { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+        .metric-card h3 { font-size: 1.75rem; font-weight: 700; color: var(--primary-dark); margin-top: 0.25rem; }
 
         .toolbar {
             display: flex; justify-content: space-between; align-items: center;
@@ -71,7 +71,7 @@
         }
         .search-box {
             display: flex; align-items: center; background: #ffffff; border: 1px solid var(--border-color);
-            border-radius: 6px; padding: 0.5rem 1rem; width: 340px;
+            border-radius: 6px; padding: 0.5rem 1rem; width: 320px;
         }
         .search-box input { border: none; outline: none; width: 100%; margin-left: 0.5rem; font-size: 0.9rem; }
         .filter-select {
@@ -79,18 +79,24 @@
             outline: none; background: #ffffff; font-size: 0.9rem;
         }
         .btn-add {
-            background-color: var(--accent-blue); color: #ffffff; border: none; padding: 0.6rem 1.2rem;
+            background-color: var(--accent-blue); color: #ffffff; border: none; padding: 0.6rem 1.1rem;
             border-radius: 6px; font-weight: 600; cursor: pointer; display: inline-flex;
-            align-items: center; gap: 8px;
+            align-items: center; gap: 8px; font-size: 0.88rem;
         }
+        .btn-sheets {
+            background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+            padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .btn-sheets:hover { background-color: #d1fae5; }
 
         .table-wrapper {
             background: #ffffff; border-radius: 8px; border: 1px solid var(--border-color);
             overflow-x: auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
         }
         table { width: 100%; border-collapse: collapse; text-align: left; }
-        th { background: #f1f5f9; padding: 1rem; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-        td { padding: 1rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; vertical-align: middle; }
+        th { background: #f1f5f9; padding: 0.9rem 1rem; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        td { padding: 0.9rem 1rem; border-top: 1px solid var(--border-color); font-size: 0.88rem; vertical-align: middle; }
 
         .badge {
             display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;
@@ -102,7 +108,7 @@
         .badge-abogado { background-color: #f3e8ff; color: #6b21a8; }
         .badge-permiso { 
             display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; 
-            border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 4px;
+            border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 4px; margin-bottom: 2px;
             cursor: pointer; user-select: none; transition: opacity 0.2s;
         }
         .badge-permiso-on { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
@@ -110,11 +116,18 @@
 
         .btn-files {
             background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
-            padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
-            font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+            padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.82rem;
+            font-weight: 600; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
             transition: all 0.2s;
         }
         .btn-files:hover { background-color: #dbeafe; }
+
+        .btn-admin-drive {
+            background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+            padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+            font-weight: 600; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+        }
+        .btn-admin-drive:hover { background-color: #fde68a; }
 
         .btn-delete {
             background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;
@@ -126,13 +139,13 @@
         /* Modales */
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none;
-            justify-content: center; align-items: center; z-index: 1000;
+            justify-content: center; align-items: center; z-index: 1000; padding: 1rem;
         }
         .modal {
-            background: #ffffff; width: 100%; max-width: 500px; border-radius: 10px;
-            padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            background: #ffffff; width: 100%; max-width: 540px; border-radius: 10px;
+            padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-height: 92vh; overflow-y: auto;
         }
-        .modal-large { max-width: 850px; }
+        .modal-large { max-width: 860px; }
         .modal h2 { font-size: 1.25rem; margin-bottom: 0.35rem; color: var(--primary-dark); font-family: 'Montserrat', sans-serif; }
         .modal .form-group { margin-bottom: 1rem; }
         .modal label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
@@ -140,11 +153,24 @@
             width: 100%; padding: 0.65rem; border: 1px solid var(--border-color);
             border-radius: 6px; outline: none; font-size: 0.9rem; box-sizing: border-box;
         }
+        .modal input[readonly] { background-color: #f1f5f9; color: #0f172a; font-weight: 700; cursor: not-allowed; }
         .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
         .btn-cancel {
             background: #e2e8f0; border: none; padding: 0.6rem 1.2rem;
             border-radius: 6px; cursor: pointer; font-weight: 600; color: #475569;
         }
+
+        /* Selector de Modo en Nuevo Expediente */
+        .mode-selector {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            background: #f1f5f9; padding: 5px; border-radius: 8px; margin: 1rem 0 1.25rem 0;
+        }
+        .mode-btn {
+            border: none; background: transparent; padding: 0.6rem; border-radius: 6px;
+            font-size: 0.82rem; font-weight: 700; color: var(--text-muted); cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .mode-btn.active { background: #ffffff; color: var(--primary-blue); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
         /* Estilos del Explorador Jerárquico */
         .breadcrumbs-bar {
@@ -170,6 +196,20 @@
         .explorer-item-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-grow: 1; overflow: hidden; }
         .explorer-item-title { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+        /* Tarjeta de Cliente Agrupado en Directorio Maestro */
+        .client-group-card {
+            background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px;
+            margin-bottom: 0.85rem; overflow: hidden;
+        }
+        .client-group-header {
+            padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; background: #ffffff; transition: background 0.15s;
+        }
+        .client-group-header:hover { background: #f8fafc; }
+        .client-group-body {
+            display: none; border-top: 1px solid var(--border-color); background: #f8fafc; padding: 0.75rem 1.25rem;
+        }
+
         @media (max-width: 768px) {
             .admin-nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
             .admin-nav .nav-tabs { margin-left: 0; width: 100%; flex-wrap: wrap; }
@@ -192,6 +232,9 @@
             <button class="nav-tab-btn" id="tabExpedientes" style="display: none;" onclick="cambiarVista('expedientes')">
                 <i class="fa-solid fa-folder-open"></i> Expedientes
             </button>
+            <button class="nav-tab-btn" id="tabDirectorio" style="display: none;" onclick="cambiarVista('directorio')">
+                <i class="fa-solid fa-building-user"></i> Clientes y Asuntos
+            </button>
             <button class="nav-tab-btn" id="tabDOF" style="display: none;" onclick="cambiarVista('dof')">
                 <i class="fa-solid fa-scale-balanced"></i> Diario Oficial (DOF)
             </button>
@@ -212,16 +255,17 @@
         <!-- VISTA EXPEDIENTES -->
         <div id="vista-expedientes" class="view-section">
             <div class="metrics-grid">
+                <div class="metric-card"><p>Total Clientes</p><h3 id="statClientes" style="color: var(--primary-blue);">0</h3></div>
                 <div class="metric-card"><p>Total Asuntos</p><h3 id="statTotal">0</h3></div>
-                <div class="metric-card"><p>Expedientes Abiertos</p><h3 id="statAbiertos" style="color: #16a34a;">0</h3></div>
-                <div class="metric-card"><p>Expedientes Cerrados</p><h3 id="statCerrados" style="color: #64748b;">0</h3></div>
+                <div class="metric-card"><p>Asuntos Abiertos</p><h3 id="statAbiertos" style="color: #16a34a;">0</h3></div>
+                <div class="metric-card"><p>Asuntos Cerrados</p><h3 id="statCerrados" style="color: #64748b;">0</h3></div>
             </div>
 
             <div class="toolbar">
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                     <div class="search-box">
                         <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
-                        <input type="text" id="buscarExp" placeholder="Buscar expediente..." oninput="filtrarExpedientes()">
+                        <input type="text" id="buscarExp" placeholder="Buscar código, cliente o asunto..." oninput="filtrarExpedientes()">
                     </div>
                     <select class="filter-select" id="filtroEstado" onchange="filtrarExpedientes()">
                         <option value="TODOS">Todos los Estados</option>
@@ -230,12 +274,20 @@
                     </select>
                 </div>
                 
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button class="btn-files" id="btnAutomatizarDOF" style="background-color: #fef08a; color: #854d0e; border: 1px solid #fde047; cursor: pointer; display: none;" onclick="abrirModalDOF()">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> Obtener Índice DOF
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn-sheets" onclick="copiarParaGoogleSheets()" title="Copia toda la tabla al portapapeles para pegarla directamente en Google Sheets">
+                        <i class="fa-solid fa-table"></i> Copiar para Google Sheets
                     </button>
 
-                    <button class="btn-add" id="btnNuevoExpediente" onclick="abrirModal('modalExpediente')">
+                    <button class="btn-sheets" onclick="exportarCSV()" title="Descarga archivo CSV compatible con Google Sheets y Excel">
+                        <i class="fa-solid fa-file-csv"></i> Exportar CSV
+                    </button>
+
+                    <button class="btn-files" id="btnAutomatizarDOF" style="background-color: #fef08a; color: #854d0e; border: 1px solid #fde047; cursor: pointer; display: none;" onclick="abrirModalDOF()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Índice DOF
+                    </button>
+
+                    <button class="btn-add" id="btnNuevoExpediente" onclick="abrirModalNuevoExpediente()">
                         <i class="fa-solid fa-plus"></i> Nuevo Expediente
                     </button>
                 </div>
@@ -250,7 +302,7 @@
                             <th>Asunto</th>
                             <th>Descripción</th>
                             <th>Estado</th>
-                            <th>Expediente Digital</th>
+                            <th>Carpetas Drive</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -259,6 +311,30 @@
                     </tbody>
                 </table>
             </div>
+        </div>
+
+        <!-- VISTA DIRECTORIO AGRUPADO: CLIENTES Y ASUNTOS -->
+        <div id="vista-directorio" class="view-section">
+            <div class="toolbar">
+                <div>
+                    <h2 style="color: var(--primary-dark); font-family: 'Montserrat', sans-serif;">Directorio Maestro de Clientes y Asuntos</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Visualización consolidada por número de cliente y sus asuntos asociados</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+                        <input type="text" id="buscarDirectorio" placeholder="Filtrar cliente o número (ej. 358, 390)..." oninput="renderizarDirectorioClientes()">
+                    </div>
+                    <button class="btn-sheets" onclick="copiarParaGoogleSheets()">
+                        <i class="fa-solid fa-table"></i> Copiar para Google Sheets
+                    </button>
+                    <button class="btn-sheets" onclick="exportarCSV()">
+                        <i class="fa-solid fa-file-csv"></i> Descargar CSV
+                    </button>
+                </div>
+            </div>
+
+            <div id="contenedorDirectorioClientes"></div>
         </div>
 
         <!-- VISTA DEDICADA AL DIARIO OFICIAL (DOF) -->
@@ -331,12 +407,83 @@
 
     </div>
 
+    <!-- MODAL NUEVO EXPEDIENTE CON CONSECUTIVO AUTOMÁTICO Y DOBLE DRIVE -->
+    <div class="modal-overlay" id="modalExpediente">
+        <div class="modal">
+            <h2>Registrar Expediente / Asunto</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">La numeración es secuencial automática y crea carpetas simultáneas en <strong>Drive Clientes</strong> y <strong>Drive Administrativo</strong>.</p>
+
+            <!-- Selector de Tipo de Registro -->
+            <div class="mode-selector">
+                <button type="button" class="mode-btn active" id="btnModoNuevoCliente" onclick="seleccionarModoExpediente('NUEVO_CLIENTE')">
+                    <i class="fa-solid fa-user-plus"></i> Nuevo Cliente
+                </button>
+                <button type="button" class="mode-btn" id="btnModoNuevoAsunto" onclick="seleccionarModoExpediente('NUEVO_ASUNTO')">
+                    <i class="fa-solid fa-folder-plus"></i> Asunto de Cliente Existente
+                </button>
+            </div>
+
+            <form id="formExpediente">
+                <!-- Campo Buscador de Cliente Existente (solo visible en modo NUEVO_ASUNTO) -->
+                <div class="form-group" id="grupoBuscarClienteExistente" style="display: none;">
+                    <label>Número de Cliente Existente (ej. 358 Varios, 390 Cerbero) *</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="inputNumClienteExistente" list="listaClientesDatalist" placeholder="Escribe el número (ej. 358)..." oninput="consultarConsecutivoAsunto()">
+                        <datalist id="listaClientesDatalist"></datalist>
+                    </div>
+                    <small id="msgBusquedaCliente" style="display: block; margin-top: 4px; font-size: 0.8rem; color: var(--text-muted);"></small>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>Código Asignado *</label>
+                        <input type="text" id="expCodigo" readonly required placeholder="Calculando...">
+                    </div>
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <input type="text" id="expCliente" required placeholder="Nombre o Razón Social">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Asunto / Materia *</label>
+                    <input type="text" id="expAsunto" required placeholder="Ej. Corporativo, Carro robado, Contratos...">
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción *</label>
+                    <textarea id="expDescripcion" rows="3" required placeholder="Detalle del asunto..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado Inicial</label>
+                    <select id="expEstado">
+                        <option value="Abierto">Abierto</option>
+                        <option value="Cerrado">Cerrado</option>
+                    </select>
+                </div>
+
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 0.7rem 0.9rem; font-size: 0.8rem; color: #1e40af; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-brands fa-google-drive" style="font-size: 1.1rem;"></i>
+                    <span>Se crearán automáticamente las subcarpetas correspondientes en <strong>Drive Clientes</strong> y <strong>Drive Administrativo</strong>.</span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModal('modalExpediente')">Cancelar</button>
+                    <button type="submit" id="btnGuardarExpediente" class="btn-add">
+                        <i class="fa-solid fa-floppy-disk"></i> Crear Expediente y Carpetas
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL EXPLORADOR JERÁRQUICO DE CARPETAS Y ENLACES -->
     <div class="modal-overlay" id="modalExplorador">
         <div class="modal modal-large">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
                 <h2 id="expModalTitulo" style="margin: 0;">Expediente</h2>
-                <button type="button" onclick="cerrarModal('modalExplorador')" style="background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer;">&times;</button>
+                <button type="button" onclick="cerrarModal('modalExplorador')" style="background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer;">×</button>
             </div>
             <p id="expModalSubtitulo" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
 
@@ -385,7 +532,7 @@
                 <h2 style="margin: 0; color: #0e3d6f; display: flex; align-items: center; gap: 8px;">
                     <i class="fa-solid fa-scale-balanced" style="color: #d97706;"></i> Distribución del Índice DOF
                 </h2>
-                <button type="button" onclick="cerrarModal('modalDOF')" style="background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; line-height: 1;">&times;</button>
+                <button type="button" onclick="cerrarModal('modalDOF')" style="background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; line-height: 1;">×</button>
             </div>
             
             <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 1rem;">
@@ -432,14 +579,14 @@
                 <strong>Consecuencias:</strong>
                 <ul style="margin: 0.4rem 0 0 1.2rem;">
                     <li>Se borrará el caso y su árbol de enlaces del portal.</li>
-                    <li>Se eliminará la carpeta correspondiente en Google Drive si fue creada.</li>
+                    <li>Se enviarán a papelera las carpetas del asunto en Google Drive.</li>
                 </ul>
             </div>
 
             <div class="form-group" style="margin-bottom: 1rem;">
                 <label style="display: flex; align-items: flex-start; gap: 8px; font-weight: normal; cursor: pointer; font-size: 0.85rem; color: #1e293b;">
                     <input type="checkbox" id="checkConfirmarBorrado" onchange="validarDobleConfirmacion()" style="width: auto; margin-top: 3px; cursor: pointer;">
-                    <span><strong>Verificación 1:</strong> Entiendo que los vínculos y la carpeta asociada se borrarán de manera irreversible.</span>
+                    <span><strong>Verificación 1:</strong> Entiendo que los vínculos y carpetas asociadas se borrarán.</span>
                 </label>
             </div>
 
@@ -456,30 +603,6 @@
                     <i class="fa-solid fa-trash-can"></i> Confirmar Eliminación
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- MODAL NUEVO EXPEDIENTE -->
-    <div class="modal-overlay" id="modalExpediente">
-        <div class="modal">
-            <h2>Registrar Asunto</h2>
-            <form id="formExpediente">
-                <div class="form-group"><label>Código *</label><input type="text" id="expCodigo" required placeholder="108-01"></div>
-                <div class="form-group"><label>Cliente *</label><input type="text" id="expCliente" required placeholder="SEDCO SERVICES Inc."></div>
-                <div class="form-group"><label>Asunto *</label><input type="text" id="expAsunto" required placeholder="Corporativo, Fiscal..."></div>
-                <div class="form-group"><label>Descripción *</label><textarea id="expDescripcion" rows="3" required placeholder="Detalle..."></textarea></div>
-                <div class="form-group">
-                    <label>Estado Inicial</label>
-                    <select id="expEstado">
-                        <option value="Abierto">Abierto</option>
-                        <option value="Cerrado">Cerrado</option>
-                    </select>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" onclick="cerrarModal('modalExpediente')">Cancelar</button>
-                    <button type="submit" class="btn-add">Guardar Expediente</button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -506,11 +629,16 @@
                 </div>
 
                 <div class="form-group" style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
-                    <label style="font-weight: 700; margin-bottom: 8px;">Módulos Asignados:</label>
+                    <label style="font-weight: 700; margin-bottom: 8px;">Módulos y Accesos Asignados:</label>
                     
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
                         <input type="checkbox" id="usrPermisoExpedientes" checked style="width: auto;">
-                        <span>Acceso a <strong>Expedientes y Enlaces</strong></span>
+                        <span>Acceso a <strong>Expedientes y Drive Clientes</strong></span>
+                    </label>
+
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 6px;">
+                        <input type="checkbox" id="usrPermisoAdminDrive" style="width: auto;">
+                        <span>Acceso a <strong>Drive Administrativo</strong> (Contratos/Facturas)</span>
                     </label>
 
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
@@ -547,7 +675,7 @@
             }
         }
 
-        window.addEventListener('pageshow', (event) => { validarAutenticacion(); });
+        window.addEventListener('pageshow', () => { validarAutenticacion(); });
 
         const user = validarAutenticacion();
         const token = localStorage.getItem('sedco_token');
@@ -559,6 +687,9 @@
         let listaExpedientes = [];
         let expedienteSeleccionado = null;
         let expedienteAEliminar = null;
+
+        let modoCreacionActual = 'NUEVO_CLIENTE';
+        let clienteExistenteValido = false;
 
         let rutaActual = '/'; 
         let tipoCreando = null;
@@ -573,6 +704,7 @@
 
             if (tieneExp) {
                 document.getElementById('tabExpedientes').style.display = 'inline-flex';
+                document.getElementById('tabDirectorio').style.display = 'inline-flex';
             }
             if (tieneDof) {
                 document.getElementById('tabDOF').style.display = 'inline-flex';
@@ -583,7 +715,6 @@
                 document.getElementById('tabUsuarios').style.display = 'inline-flex';
             }
 
-            // Seleccionar vista inicial según los permisos
             if (tieneExp) {
                 cambiarVista('expedientes');
             } else if (tieneDof) {
@@ -603,15 +734,19 @@
             if (seccion) seccion.classList.add('active');
 
             if (vista === 'expedientes') {
-                const tab = document.getElementById('tabExpedientes');
-                if (tab) tab.classList.add('active');
+                document.getElementById('tabExpedientes').classList.add('active');
                 cargarExpedientes();
+            } else if (vista === 'directorio') {
+                document.getElementById('tabDirectorio').classList.add('active');
+                if (listaExpedientes.length === 0) {
+                    cargarExpedientes().then(() => renderizarDirectorioClientes());
+                } else {
+                    renderizarDirectorioClientes();
+                }
             } else if (vista === 'dof') {
-                const tab = document.getElementById('tabDOF');
-                if (tab) tab.classList.add('active');
+                document.getElementById('tabDOF').classList.add('active');
             } else if (vista === 'usuarios') {
-                const tab = document.getElementById('tabUsuarios');
-                if (tab) tab.classList.add('active');
+                document.getElementById('tabUsuarios').classList.add('active');
                 cargarUsuarios();
             }
         }
@@ -631,11 +766,7 @@
                     actualizarMetricas();
                     filtrarExpedientes();
                 } else {
-                    if (res.status === 401 || res.status === 403) {
-                        alert(data.message || 'Tu sesión ha expirado.');
-                        if (res.status === 401) logout();
-                        return;
-                    }
+                    if (res.status === 401) { logout(); return; }
                     tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #dc2626; padding: 2rem;">Error: ${data.message || 'No se pudieron obtener los expedientes.'}</td></tr>`;
                 }
             } catch (err) {
@@ -644,6 +775,8 @@
         }
 
         function actualizarMetricas() {
+            const clientesUnicos = new Set(listaExpedientes.map(e => e.cliente ? e.cliente.nombre.toLowerCase() : e.codigo.split('-')[0]));
+            document.getElementById('statClientes').innerText = clientesUnicos.size;
             document.getElementById('statTotal').innerText = listaExpedientes.length;
             document.getElementById('statAbiertos').innerText = listaExpedientes.filter(e => e.estado === 'Abierto').length;
             document.getElementById('statCerrados').innerText = listaExpedientes.filter(e => e.estado === 'Cerrado').length;
@@ -653,6 +786,7 @@
             const q = document.getElementById('buscarExp').value.toLowerCase();
             const est = document.getElementById('filtroEstado').value;
             const tbody = document.getElementById('tablaExpedientes');
+            const puedeVerAdmin = user.rol === 'ADMIN' || user.permisoAdminDrive;
 
             const filtrados = listaExpedientes.filter(item => {
                 const coincideTexto = 
@@ -686,14 +820,23 @@
                         </span>
                     </td>
                     <td>
-                        <button class="btn-files" onclick="abrirExplorador(${item.id})">
-                            <i class="fa-solid fa-folder-tree"></i> Explorar (${totalElementos})
-                        </button>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            <button class="btn-files" onclick="abrirExplorador(${item.id})">
+                                <i class="fa-solid fa-folder-tree"></i> Clientes (${totalElementos})
+                            </button>
+                            ${(puedeVerAdmin && item.urlDriveAdmin) ? `
+                                <a href="${item.urlDriveAdmin}" target="_blank" class="btn-admin-drive" title="Abrir carpeta en Drive Administrativo">
+                                    <i class="fa-solid fa-vault"></i> Admin
+                                </a>
+                            ` : ''}
+                        </div>
                     </td>
                     <td>
-                        <button class="btn-delete" title="Eliminar expediente" onclick="abrirDobleVerificacion(${item.id}, '${item.codigo}', '${nombreCliente.replace(/'/g, "\\'")}')">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
+                        ${user.rol === 'ADMIN' ? `
+                            <button class="btn-delete" title="Eliminar expediente" onclick="abrirDobleVerificacion(${item.id}, '${item.codigo}', '${nombreCliente.replace(/'/g, "\\'")}')">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        ` : '-'}
                     </td>
                 </tr>
             `}).join('');
@@ -710,6 +853,340 @@
             if (item) item.estado = nuevoEstado;
             actualizarMetricas();
             filtrarExpedientes();
+        }
+
+        // --- LÓGICA DE NUMERACIÓN CONSECUTIVA AUTOMÁTICA ---
+        async function abrirModalNuevoExpediente() {
+            document.getElementById('formExpediente').reset();
+            abrirModal('modalExpediente');
+            await seleccionarModoExpediente('NUEVO_CLIENTE');
+        }
+
+        async function seleccionarModoExpediente(modo) {
+            modoCreacionActual = modo;
+            const btnNuevoCli = document.getElementById('btnModoNuevoCliente');
+            const btnNuevoAsu = document.getElementById('btnModoNuevoAsunto');
+            const grupoBuscar = document.getElementById('grupoBuscarClienteExistente');
+            const inputCodigo = document.getElementById('expCodigo');
+            const inputCliente = document.getElementById('expCliente');
+            const btnGuardar = document.getElementById('btnGuardarExpediente');
+
+            inputCodigo.value = 'Calculando...';
+            inputCliente.value = '';
+            document.getElementById('msgBusquedaCliente').innerText = '';
+
+            if (modo === 'NUEVO_CLIENTE') {
+                btnNuevoCli.classList.add('active');
+                btnNuevoAsu.classList.remove('active');
+                grupoBuscar.style.display = 'none';
+                inputCliente.readOnly = false;
+                clienteExistenteValido = true;
+                btnGuardar.disabled = false;
+                btnGuardar.style.opacity = '1';
+
+                try {
+                    const res = await fetch(`${API_URL}/expedientes/siguiente-codigo?tipo=NUEVO_CLIENTE`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.status === 'success') {
+                        inputCodigo.value = data.codigoSugerido;
+                    }
+                } catch (e) {
+                    inputCodigo.value = 'Error';
+                }
+            } else {
+                btnNuevoAsu.classList.add('active');
+                btnNuevoCli.classList.remove('active');
+                grupoBuscar.style.display = 'block';
+                inputCliente.readOnly = true;
+                inputCodigo.value = 'Selecciona cliente';
+                clienteExistenteValido = false;
+                btnGuardar.disabled = true;
+                btnGuardar.style.opacity = '0.5';
+
+                // Poblar sugerencias de clientes existentes (ej. 358 - Varios, 390 - Cerbero)
+                try {
+                    const res = await fetch(`${API_URL}/expedientes/siguiente-codigo?tipo=NUEVO_ASUNTO`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.clientesDisponibles) {
+                        const datalist = document.getElementById('listaClientesDatalist');
+                        datalist.innerHTML = data.clientesDisponibles.map(c =>
+                            `<option value="${c.numero}">${c.numero} - ${c.nombre}</option>`
+                        ).join('');
+                    }
+                } catch (e) {}
+
+                document.getElementById('inputNumClienteExistente').focus();
+            }
+        }
+
+        async function consultarConsecutivoAsunto() {
+            const rawVal = document.getElementById('inputNumClienteExistente').value.trim();
+            const numCliente = rawVal.split(' ')[0].replace(/[^0-9]/g, '');
+            const msg = document.getElementById('msgBusquedaCliente');
+            const inputCodigo = document.getElementById('expCodigo');
+            const inputCliente = document.getElementById('expCliente');
+            const btnGuardar = document.getElementById('btnGuardarExpediente');
+
+            if (!numCliente) {
+                inputCodigo.value = 'Ingresa número';
+                inputCliente.value = '';
+                msg.innerText = '';
+                clienteExistenteValido = false;
+                btnGuardar.disabled = true;
+                btnGuardar.style.opacity = '0.5';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/expedientes/siguiente-codigo?tipo=NUEVO_ASUNTO&numeroCliente=${encodeURIComponent(numCliente)}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+
+                if (res.ok && data.encontrado) {
+                    inputCodigo.value = data.codigoSugerido;
+                    inputCliente.value = data.nombreCliente;
+                    msg.style.color = '#15803d';
+                    msg.innerHTML = `<i class="fa-solid fa-circle-check"></i> Cliente encontrado (${data.totalAsuntosPrevios} asuntos previos). Siguiente consecutivo asignado: <strong>${data.codigoSugerido}</strong>.`;
+                    clienteExistenteValido = true;
+                    btnGuardar.disabled = false;
+                    btnGuardar.style.opacity = '1';
+                } else {
+                    inputCodigo.value = 'No encontrado';
+                    inputCliente.value = '';
+                    msg.style.color = '#dc2626';
+                    msg.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${data.message || 'Cliente no localizado.'}`;
+                    clienteExistenteValido = false;
+                    btnGuardar.disabled = true;
+                    btnGuardar.style.opacity = '0.5';
+                }
+            } catch (e) {
+                msg.innerText = 'Error al consultar el consecutivo.';
+            }
+        }
+
+        document.getElementById('formExpediente').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (modoCreacionActual === 'NUEVO_ASUNTO' && !clienteExistenteValido) {
+                alert('Debes ingresar un número de cliente existente válido.');
+                return;
+            }
+
+            const btn = document.getElementById('btnGuardarExpediente');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creando carpetas en Drive...';
+
+            const rawNum = document.getElementById('inputNumClienteExistente').value.trim().split(' ')[0].replace(/[^0-9]/g, '');
+
+            const payload = {
+                tipoCreacion: modoCreacionActual,
+                numeroClienteExistente: modoCreacionActual === 'NUEVO_ASUNTO' ? rawNum : null,
+                nombreCliente: document.getElementById('expCliente').value,
+                asunto: document.getElementById('expAsunto').value,
+                descripcion: document.getElementById('expDescripcion').value,
+                estado: document.getElementById('expEstado').value
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/expedientes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'success') {
+                    cerrarModal('modalExpediente');
+                    await cargarExpedientes();
+                    alert(`✅ Expediente ${data.data.codigo} creado con carpetas en Drive Clientes y Drive Administrativo.`);
+                } else {
+                    alert(data.message || 'Error al guardar expediente.');
+                }
+            } catch (err) {
+                alert('Error de conexión con el servidor.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Crear Expediente y Carpetas';
+            }
+        });
+
+        // --- DIRECTORIO AGRUPADO DE CLIENTES Y ASUNTOS ---
+        function renderizarDirectorioClientes() {
+            const contenedor = document.getElementById('contenedorDirectorioClientes');
+            const q = (document.getElementById('buscarDirectorio').value || '').toLowerCase();
+            const puedeVerAdmin = user.rol === 'ADMIN' || user.permisoAdminDrive;
+
+            const grupos = new Map();
+
+            for (const exp of listaExpedientes) {
+                const numBase = exp.codigo.split('-')[0].trim();
+                const nomCli = exp.cliente ? exp.cliente.nombre : 'Sin Cliente';
+                const clave = `${numBase}_${nomCli}`;
+
+                if (!grupos.has(clave)) {
+                    grupos.set(clave, {
+                        numero: numBase,
+                        nombre: nomCli,
+                        asuntos: []
+                    });
+                }
+                grupos.get(clave).asuntos.push(exp);
+            }
+
+            let listaGrupos = Array.from(grupos.values()).sort((a, b) => (parseInt(b.numero) || 0) - (parseInt(a.numero) || 0));
+
+            if (q) {
+                listaGrupos = listaGrupos.filter(g =>
+                    g.numero.toLowerCase().includes(q) ||
+                    g.nombre.toLowerCase().includes(q) ||
+                    g.asuntos.some(a => a.asunto.toLowerCase().includes(q) || a.codigo.toLowerCase().includes(q))
+                );
+            }
+
+            if (listaGrupos.length === 0) {
+                contenedor.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron clientes con ese criterio.</p>`;
+                return;
+            }
+
+            contenedor.innerHTML = listaGrupos.map((g, idx) => {
+                const abiertos = g.asuntos.filter(a => a.estado === 'Abierto').length;
+
+                return `
+                    <div class="client-group-card">
+                        <div class="client-group-header" onclick="toggleGrupoCliente('grupo_${idx}')">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="background: #dbeafe; color: #1e40af; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-family: monospace;">
+                                    #${g.numero}
+                                </span>
+                                <div>
+                                    <strong style="font-size: 1rem; color: var(--primary-dark);">${g.nombre}</strong>
+                                    <span style="display: block; font-size: 0.8rem; color: var(--text-muted);">
+                                        ${g.asuntos.length} asunto(s) registrado(s) • ${abiertos} abierto(s)
+                                    </span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-down" style="color: var(--text-muted);"></i>
+                        </div>
+                        <div class="client-group-body" id="grupo_${idx}">
+                            <table style="background: white; border-radius: 6px; overflow: hidden;">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Asunto</th>
+                                        <th>Descripción</th>
+                                        <th>Estado</th>
+                                        <th>Carpetas</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${g.asuntos.map(a => `
+                                        <tr>
+                                            <td><strong>${a.codigo}</strong></td>
+                                            <td>${a.asunto}</td>
+                                            <td>${a.descripcion}</td>
+                                            <td><span class="badge ${a.estado === 'Abierto' ? 'badge-abierto' : 'badge-cerrado'}">${a.estado}</span></td>
+                                            <td>
+                                                <button class="btn-files" onclick="abrirExplorador(${a.id})">
+                                                    <i class="fa-solid fa-folder-open"></i> Explorar
+                                                </button>
+                                                ${(puedeVerAdmin && a.urlDriveAdmin) ? `
+                                                    <a href="${a.urlDriveAdmin}" target="_blank" class="btn-admin-drive">
+                                                        <i class="fa-solid fa-vault"></i> Admin
+                                                    </a>
+                                                ` : ''}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleGrupoCliente(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // --- EXPORTACIÓN A GOOGLE SHEETS Y CSV ---
+        function obtenerFilasExportacion() {
+            const puedeVerAdmin = user.rol === 'ADMIN' || user.permisoAdminDrive;
+            const encabezados = ['Código', 'No. Cliente', 'Cliente', 'Asunto', 'Descripción', 'Estado', 'Drive Clientes'];
+            if (puedeVerAdmin) encabezados.push('Drive Administrativo');
+
+            const filas = listaExpedientes.map(item => {
+                const numCliente = item.codigo.split('-')[0].trim();
+                const fila = [
+                    item.codigo,
+                    numCliente,
+                    item.cliente ? item.cliente.nombre : '',
+                    item.asunto,
+                    item.descripcion,
+                    item.estado,
+                    item.urlDriveClientes || ''
+                ];
+                if (puedeVerAdmin) fila.push(item.urlDriveAdmin || '');
+                return fila;
+            });
+
+            return { encabezados, filas };
+        }
+
+        async function copiarParaGoogleSheets() {
+            if (listaExpedientes.length === 0) {
+                alert('No hay registros cargados para exportar.');
+                return;
+            }
+
+            const { encabezados, filas } = obtenerFilasExportacion();
+            const limpiarTab = (val) => String(val || '').replace(/[\t\r\n]+/g, ' ').trim();
+
+            const tsv = [
+                encabezados.map(limpiarTab).join('\t'),
+                ...filas.map(f => f.map(limpiarTab).join('\t'))
+            ].join('\n');
+
+            try {
+                await navigator.clipboard.writeText(tsv);
+                if (confirm(`✅ Se copiaron ${filas.length} registros al portapapeles.\n\n¿Deseas abrir una hoja nueva de Google Sheets ahora? (Solo presiona Ctrl + V en la celda A1 para pegar toda la base de datos)`)) {
+                    window.open('https://sheets.new', '_blank');
+                }
+            } catch (err) {
+                alert('No se pudo copiar automáticamente al portapapeles. Usa el botón "Exportar CSV".');
+            }
+        }
+
+        function exportarCSV() {
+            if (listaExpedientes.length === 0) {
+                alert('No hay registros cargados para exportar.');
+                return;
+            }
+
+            const { encabezados, filas } = obtenerFilasExportacion();
+            const escaparCSV = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+
+            const contenidoCSV = '\uFEFF' + [
+                encabezados.map(escaparCSV).join(','),
+                ...filas.map(f => f.map(escaparCSV).join(','))
+            ].join('\r\n');
+
+            const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement('a');
+            const fechaHoy = new Date().toISOString().slice(0, 10);
+
+            enlace.href = url;
+            enlace.download = `Base_Datos_Sedco_${fechaHoy}.csv`;
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
         }
 
         // --- EXPLORADOR JERÁRQUICO DE CARPETAS Y ENLACES ---
@@ -1061,30 +1538,6 @@
             }
         }
 
-        // --- FORMULARIO EXPEDIENTE ---
-        document.getElementById('formExpediente').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const payload = {
-                codigo: document.getElementById('expCodigo').value,
-                nombreCliente: document.getElementById('expCliente').value,
-                asunto: document.getElementById('expAsunto').value,
-                descripcion: document.getElementById('expDescripcion').value,
-                estado: document.getElementById('expEstado').value
-            };
-            const res = await fetch(`${API_URL}/expedientes`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            if (res.ok && data.status === 'success') {
-                cerrarModal('modalExpediente');
-                cargarExpedientes();
-            } else {
-                alert(data.message || 'Error al guardar.');
-            }
-        });
-
         // --- GESTIÓN DE USUARIOS Y PERMISOS ---
         async function cargarUsuarios() {
             try {
@@ -1104,6 +1557,11 @@
                                       title="Haz clic para activar/desactivar" 
                                       onclick="togglePermisoUsuario(${usr.id}, 'permisoExpedientes', ${!usr.permisoExpedientes})">
                                     <i class="fa-solid fa-folder"></i> Expedientes
+                                </span>
+                                <span class="badge-permiso ${usr.permisoAdminDrive ? 'badge-permiso-on' : 'badge-permiso-off'}" 
+                                      title="Acceso a carpetas del Drive Administrativo" 
+                                      onclick="togglePermisoUsuario(${usr.id}, 'permisoAdminDrive', ${!usr.permisoAdminDrive})">
+                                    <i class="fa-solid fa-vault"></i> Drive Admin
                                 </span>
                                 <span class="badge-permiso ${usr.permisoDof ? 'badge-permiso-on' : 'badge-permiso-off'}" 
                                       title="Haz clic para activar/desactivar" 
@@ -1163,6 +1621,7 @@
                 password: document.getElementById('usrPass').value,
                 rol: document.getElementById('usrRol').value,
                 permisoExpedientes: document.getElementById('usrPermisoExpedientes').checked,
+                permisoAdminDrive: document.getElementById('usrPermisoAdminDrive').checked,
                 permisoDof: document.getElementById('usrPermisoDof').checked
             };
             const res = await fetch(`${API_URL}/usuarios`, {
@@ -1180,7 +1639,7 @@
             }
         });
 
-        // --- AUTOMATIZACIÓN DEL DIARIO OFICIAL CON MODAL INTERACTIVO ---
+        // --- AUTOMATIZACIÓN DEL DIARIO OFICIAL ---
         const CORREOS_PREDETERMINADOS_DOF = [
             'mcg@sedcoasesores.com',
             'mvillanueva@sedcoasesores.com',
