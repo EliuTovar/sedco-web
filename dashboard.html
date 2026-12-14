@@ -337,12 +337,12 @@
                     </div>
                     <div>
                         <h3 style="margin: 0; color: var(--primary-dark); font-size: 1.15rem;">Distribución Oficial del DOF</h3>
-                        <p style="margin: 3px 0 0 0; color: var(--text-muted); font-size: 0.85rem;">Remitente verificado: Elisa Armendáriz (<code>earmendariz@sedcoasesores.com</code>)</p>
+                        <p style="margin: 3px 0 0 0; color: var(--text-muted); font-size: 0.85rem;">Remitente activo: <span id="dofRemitenteVista">Cargando...</span></p>
                     </div>
                 </div>
 
                 <p style="color: #475569; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">
-                    Al ejecutar el proceso, el sistema descargará el ejemplar matutino del día desde SEGOB, recortará las páginas del sumario exactamente donde concluye la leyenda oficial de responsabilidad del emisor y enviará el PDF con firma institucional adjunta a los licenciados autorizados.
+                    Al ejecutar el proceso, el sistema descargará el ejemplar matutino del día desde SEGOB, recortará las páginas del sumario exactamente donde concluye la leyenda oficial de responsabilidad del emisor y enviará el PDF desde tu cuenta corporativa a los licenciados autorizados.
                 </p>
 
                 <button class="btn-add" style="background-color: #d97706; font-size: 0.95rem; padding: 0.75rem 1.6rem;" onclick="abrirModalDOF()">
@@ -507,7 +507,7 @@
         </div>
     </div>
 
-    <!-- MODAL DOF -->
+    <!-- MODAL DOF (CON REMITENTE DINÁMICO DEL USUARIO ACTIVO) -->
     <div class="modal-overlay" id="modalDOF">
         <div class="modal" style="max-width: 580px; border-top: 5px solid #0e3d6f;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
@@ -522,9 +522,9 @@
             </p>
 
             <div style="background: #f8fafc; border-left: 4px solid #0e3d6f; border-radius: 4px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 0.85rem; color: #334155; line-height: 1.45;">
-                <p style="margin: 0;"><strong>Remitente Oficial:</strong> Elisa Armendáriz (<code>earmendariz@sedcoasesores.com</code>)</p>
+                <p style="margin: 0;"><strong>Remitente Oficial:</strong> <span id="dofRemitenteModal">Cargando...</span></p>
                 <p style="margin: 4px 0 0 0; font-size: 0.8rem; color: #64748b;">
-                    <i class="fa-solid fa-scissors" style="color: #d97706;"></i> Recorte dinámico activado con firma institucional al pie del correo.
+                    <i class="fa-solid fa-scissors" style="color: #d97706;"></i> Recorte dinámico activado con firma institucional personalizada al pie del correo.
                 </p>
             </div>
 
@@ -593,11 +593,11 @@
         <div class="modal">
             <h2>Crear Cuenta de Abogado</h2>
             <form id="formUsuario">
-                <div class="form-group"><label>Nombre Completo *</label><input type="text" id="usrNombre" required placeholder="Ej. Juan Pérez"></div>
+                <div class="form-group"><label>Nombre Completo *</label><input type="text" id="usrNombre" required placeholder="Ej. Fernando Martínez"></div>
                 <div class="form-group">
                     <label>Usuario (sin @) *</label>
                     <div style="display:flex; align-items:center; border: 1px solid var(--border-color); border-radius: 6px; overflow:hidden;">
-                        <input type="text" id="usrPrefijo" required placeholder="juan" style="border:none; border-radius:0;">
+                        <input type="text" id="usrPrefijo" required placeholder="fmartinez" style="border:none; border-radius:0;">
                         <span style="padding:0.65rem; background:#f1f5f9; color:var(--text-muted); font-size:0.85rem;">@sedcoasesores.com</span>
                     </div>
                 </div>
@@ -670,7 +670,6 @@
         let expedienteSeleccionado = null;
         let expedienteAEliminar = null;
 
-        // Conserva qué tarjetas de cliente están abiertas al cambiar estados o recargar
         const gruposAbiertos = new Set();
 
         let modoCreacionActual = 'NUEVO_CLIENTE';
@@ -682,6 +681,13 @@
         function inicializarPermisosYVistas() {
             if (!user) return;
             document.getElementById('userTag').innerText = `${user.nombre} (${user.rol})`;
+
+            // Mostrar el nombre y correo de la sesión actual como remitente en las vistas del DOF
+            const etiquetaRemitente = `${user.nombre} (<code>${user.correo}</code>)`;
+            const remVista = document.getElementById('dofRemitenteVista');
+            const remModal = document.getElementById('dofRemitenteModal');
+            if (remVista) remVista.innerHTML = etiquetaRemitente;
+            if (remModal) remModal.innerHTML = etiquetaRemitente;
 
             const tieneExp = user.rol === 'ADMIN' || user.permisoExpedientes;
             const tieneDof = user.rol === 'ADMIN' || user.permisoDof;
@@ -822,7 +828,6 @@
                 grupos.get(clave).asuntos.push(exp);
             }
 
-            // Ordenar clientes de mayor a menor número, y sus asuntos en orden secuencial
             let listaGrupos = Array.from(grupos.values()).sort((a, b) => (parseInt(b.numero, 10) || 0) - (parseInt(a.numero, 10) || 0));
 
             if (q) {
@@ -842,14 +847,12 @@
                 return;
             }
 
-            contenedor.innerHTML = listaGrupos.map((g, idx) => {
-                // Ordenar los asuntos internos por su código (01, 02, 03...)
+            contenedor.innerHTML = listaGrupos.map((g) => {
                 g.asuntos.sort((a, b) => a.codigo.localeCompare(b.codigo, undefined, { numeric: true }));
 
                 const abiertos = g.asuntos.filter(a => a.estado === 'Abierto').length;
                 const claveSegura = g.clave.replace(/[^a-zA-Z0-9_-]/g, '_');
 
-                // Auto-expandir si el usuario está buscando un término específico o si ya la tenía abierta
                 const estaAbierto = Boolean(q && listaGrupos.length <= 15) || gruposAbiertos.has(claveSegura);
                 const esNumeroPuro = /^\d+$/.test(g.numero);
 
@@ -974,7 +977,6 @@
             await seleccionarModoExpediente('NUEVO_CLIENTE');
         }
 
-        // Atajo directo desde la tarjeta de un cliente para abrir su siguiente asunto consecutivo
         async function abrirNuevoAsuntoParaCliente(numeroCliente) {
             document.getElementById('formExpediente').reset();
             abrirModal('modalExpediente');
